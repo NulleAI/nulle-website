@@ -1,5 +1,16 @@
 import { faq } from "@/lib/faq";
 import { founders, type Founder } from "@/lib/founders";
+import {
+  backendAddOns,
+  backendCore,
+  careExtras,
+  carePlans,
+  desktop,
+  mobileBuilds,
+  mobileKinds,
+  websites,
+  type PriceItem,
+} from "@/lib/pricing";
 import { services } from "@/lib/services";
 import { address, apps, company, site } from "@/lib/site";
 
@@ -17,6 +28,8 @@ const id = {
   home: `${site.url}/#webpage`,
   faq: `${site.url}/#faq`,
   foundersPage: `${site.url}/founders#webpage`,
+  pricingPage: `${site.url}/pricing#webpage`,
+  priceCatalog: `${site.url}/pricing#catalog`,
   person: (founder: Founder) => `${site.url}/founders#${slug(founder.name)}`,
   service: (serviceId: string) => `${site.url}/#service-${serviceId}`,
   app: (name: string) => `${site.url}/#app-${slug(name)}`,
@@ -208,6 +221,64 @@ export function foundersStructuredData() {
       inLanguage: "en-US",
     },
     ...founders.map(person),
+    organization({ withServices: false }),
+    website(),
+  ]);
+}
+
+function offer(item: Pick<PriceItem, "name" | "detail" | "price" | "unit">) {
+  return {
+    "@type": "Offer",
+    price: item.price,
+    priceCurrency: "USD",
+    ...(item.unit
+      ? {
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: item.price,
+            priceCurrency: "USD",
+            unitText: item.unit.replace(/^an? /, ""),
+          },
+        }
+      : {}),
+    itemOffered: { "@type": "Service", name: item.name, description: item.detail },
+    seller: { "@id": id.organization },
+  };
+}
+
+/** The pricing page: every published price, as one offer catalog. */
+export function pricingStructuredData() {
+  const mobileOffers = mobileBuilds.flatMap((build) =>
+    mobileKinds.map((kind) =>
+      offer({ name: `Mobile app, ${kind.name.toLowerCase()} (${build.label})`, detail: kind.detail, price: build.prices[kind.id] }),
+    ),
+  );
+
+  return graph([
+    {
+      "@type": "WebPage",
+      "@id": id.pricingPage,
+      url: `${site.url}/pricing`,
+      name: `Pricing — ${site.name}`,
+      isPartOf: { "@id": id.website },
+      about: { "@id": id.organization },
+      mainEntity: { "@id": id.priceCatalog },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "OfferCatalog",
+      "@id": id.priceCatalog,
+      name: `${site.name} published prices`,
+      itemListElement: [
+        ...websites.map(offer),
+        ...mobileOffers,
+        ...desktop.map(offer),
+        offer(backendCore),
+        ...backendAddOns.map(offer),
+        ...carePlans.map(offer),
+        ...careExtras.map(offer),
+      ],
+    },
     organization({ withServices: false }),
     website(),
   ]);

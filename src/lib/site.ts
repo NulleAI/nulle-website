@@ -97,6 +97,7 @@ export const navigation = [
   { label: "Expertise", href: "/#expertise" },
   { label: "Approach", href: "/#approach" },
   { label: "About", href: "/#about" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/#contact" },
 ] as const;
 

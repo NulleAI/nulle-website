@@ -1,0 +1,249 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+
+import { Arrow } from "@/components/ui/Arrow";
+import {
+  backendAddOns,
+  backendCore,
+  careExtras,
+  careIncludes,
+  carePlans,
+  categories,
+  desktop,
+  mobileBuilds,
+  mobileIncludes,
+  mobileKinds,
+  priceLabel,
+  usd,
+  websites,
+  type CategoryId,
+  type PriceItem,
+} from "@/lib/pricing";
+
+/**
+ * The price list: one summary row per service with its starting price,
+ * each opening in place to show every price. The rows are native
+ * <details>, so every price is in the HTML for search engines and AI
+ * assistants, works without JavaScript, and is found by find-in-page.
+ * JavaScript adds "Expand all" and the mobile build switch.
+ */
+export function PriceList({ consultationMinutes }: { consultationMinutes: number }) {
+  const [open, setOpen] = useState<ReadonlySet<CategoryId>>(() => new Set<CategoryId>(["mobile"]));
+  const allOpen = categories.every((category) => open.has(category.id));
+
+  const setSection = (id: CategoryId, isOpen: boolean) =>
+    setOpen((current) => {
+      if (current.has(id) === isOpen) return current;
+      const next = new Set(current);
+      if (isOpen) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+
+  const panels: Record<CategoryId, React.ReactNode> = {
+    websites: <PriceRows items={websites} />,
+    mobile: <MobilePrices />,
+    desktop: <PriceRows items={desktop} />,
+    backend: <PriceRows items={[backendCore, ...backendAddOns]} />,
+    care: <CarePlans />,
+  };
+
+  return (
+    <div>
+      <div className="flex items-end justify-between gap-6 border-b border-line-strong pb-3">
+        <h2 className="label">Services and starting prices</h2>
+        <button
+          type="button"
+          className="link"
+          onClick={() => setOpen(allOpen ? new Set() : new Set(categories.map((category) => category.id)))}
+        >
+          {allOpen ? "Collapse all" : "Expand all"}
+        </button>
+      </div>
+
+      {categories.map((category) => (
+        <details
+          key={category.id}
+          id={`pricing-${category.id}`}
+          className="group/row border-b border-line"
+          open={open.has(category.id)}
+          onToggle={(event) => setSection(category.id, event.currentTarget.open)}
+        >
+          <summary className="group/summary grid cursor-pointer list-none grid-cols-[2.5rem_minmax(0,1fr)_2.75rem] items-center gap-x-6 gap-y-3 py-7 md:grid-cols-[3.5rem_minmax(0,4fr)_minmax(0,5fr)_minmax(0,2fr)_2.75rem] md:py-8 [&::-webkit-details-marker]:hidden">
+            <span className="label">{category.index}</span>
+            <h3 className="text-[clamp(1.625rem,2.4vw,2.25rem)] leading-[1.05] tracking-[-0.035em]">
+              {category.title}
+            </h3>
+            <span className="col-span-2 col-start-2 row-start-2 text-[1rem] leading-normal text-fg-soft md:col-span-1 md:col-start-auto md:row-start-auto">
+              {category.summary}
+            </span>
+            <span className="col-span-2 col-start-2 row-start-3 md:col-span-1 md:col-start-auto md:row-start-auto md:text-right">
+              <span className="label block">From</span>
+              <span className="mt-2 block text-[1.75rem] font-medium leading-none tracking-[-0.03em] tabular-nums">
+                {usd(category.from)}
+                {"unit" in category && (
+                  <span className="text-[0.9375rem] font-normal tracking-normal text-fg-mute"> {category.unit}</span>
+                )}
+              </span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="col-start-3 row-start-1 flex size-11 items-center justify-center rounded-full border border-line-strong transition-colors duration-300 group-hover/summary:bg-fg group-hover/summary:text-bg md:col-start-auto md:row-start-auto"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              >
+                <path d="M2 8h12" />
+                <path d="M8 2v12" className="transition-opacity duration-300 group-open/row:opacity-0" />
+              </svg>
+            </span>
+          </summary>
+          <div className="pb-12 md:pl-20">{panels[category.id]}</div>
+        </details>
+      ))}
+
+      {/* AI services have no list price: they are scoped in the consultation. */}
+      <div className="grid grid-cols-[2.5rem_minmax(0,1fr)_2.75rem] items-center gap-x-6 gap-y-3 border-b border-line py-7 md:grid-cols-[3.5rem_minmax(0,4fr)_minmax(0,5fr)_minmax(0,2fr)_2.75rem] md:py-8">
+        <span className="label">06</span>
+        <h3 className="text-[clamp(1.625rem,2.4vw,2.25rem)] leading-[1.05] tracking-[-0.035em]">AI services</h3>
+        <span className="col-span-2 col-start-2 row-start-2 text-[1rem] leading-normal text-fg-soft md:col-span-1 md:col-start-auto md:row-start-auto">
+          AI agents, strategy and private AI, scoped together in a free {consultationMinutes}-minute consultation.
+        </span>
+        <span className="col-span-2 col-start-2 row-start-3 md:col-span-1 md:col-start-auto md:row-start-auto md:text-right">
+          <span className="label block">Price</span>
+          <span className="mt-2 block text-[1.75rem] font-medium leading-none tracking-[-0.03em]">Quoted</span>
+        </span>
+        <Link
+          href="/#contact"
+          aria-label="Book a free consultation"
+          className="col-start-3 row-start-1 flex size-11 items-center justify-center rounded-full border border-line-strong transition-colors duration-300 hover:bg-fg hover:text-bg md:col-start-auto md:row-start-auto"
+        >
+          <Arrow />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function PriceRows({ items }: { items: PriceItem[] }) {
+  return (
+    <ul>
+      {items.map((item) => (
+        <li
+          key={item.name}
+          className="grid gap-x-6 gap-y-1 border-t border-line py-5 md:grid-cols-12 md:items-baseline"
+        >
+          <span className="font-medium md:col-span-4">{item.name}</span>
+          <span className="text-[0.9375rem] text-fg-soft md:col-span-5">{item.detail}</span>
+          <span className="font-medium tabular-nums md:col-span-3 md:text-right">{priceLabel(item)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function MobilePrices() {
+  const [buildId, setBuildId] = useState(mobileBuilds[0].id);
+  const build = mobileBuilds.find((candidate) => candidate.id === buildId) ?? mobileBuilds[0];
+
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-line py-5">
+        <div>
+          <p className="label">How it&rsquo;s built</p>
+          <p className="mt-2.5 text-[0.9375rem] text-fg-soft" aria-live="polite">
+            {build.note}
+          </p>
+        </div>
+        <div
+          role="group"
+          aria-label="How the app is built"
+          className="segmented max-sm:w-full max-sm:flex-col max-sm:rounded-3xl"
+        >
+          {mobileBuilds.map((candidate) => (
+            <button
+              key={candidate.id}
+              type="button"
+              className="segmented-option max-sm:justify-center"
+              aria-pressed={candidate.id === build.id}
+              onClick={() => setBuildId(candidate.id)}
+            >
+              {candidate.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Every build's table is in the HTML; the switch shows one. */}
+      {mobileBuilds.map((candidate) => (
+        <div key={candidate.id} hidden={candidate.id !== build.id}>
+          <table className="w-full border-collapse text-left tabular-nums">
+            <caption className="sr-only">Mobile app prices, {candidate.label}</caption>
+            <thead>
+              <tr className="border-b border-line-strong">
+                <th scope="col" className="label py-4 pr-4 font-normal sm:w-[26%]">
+                  Type of app
+                </th>
+                <th scope="col" className="label hidden py-4 pr-4 font-normal sm:table-cell">
+                  How it works
+                </th>
+                <th scope="col" className="label py-4 text-right font-normal sm:w-[22%]">
+                  {candidate.label}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {mobileKinds.map((kind) => (
+                <tr key={kind.id} className="border-b border-line">
+                  <th scope="row" className="py-4 pr-4 align-baseline font-medium">
+                    {kind.name}
+                    <span className="mt-1 block text-[0.875rem] font-normal text-fg-soft sm:hidden">{kind.detail}</span>
+                  </th>
+                  <td className="hidden py-4 pr-4 align-baseline text-[0.9375rem] text-fg-soft sm:table-cell">
+                    {kind.detail}
+                  </td>
+                  <td className="py-4 text-right align-baseline text-[1.25rem] font-medium">
+                    {usd(candidate.prices[kind.id])}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+
+      <p className="mt-5 max-w-[80ch] text-[0.9375rem] text-fg-mute">
+        Thin clients and hybrids also need the Backend core ({usd(backendCore.price)}). {mobileIncludes}
+      </p>
+    </div>
+  );
+}
+
+function CarePlans() {
+  return (
+    <div>
+      <ul className="grid border-t border-line md:grid-cols-3">
+        {carePlans.map((plan) => (
+          <li key={plan.name} className="border-b border-line py-6 pr-6 md:border-b-0">
+            <p className="label">{plan.name}</p>
+            <p className="mt-4 text-[2rem] font-medium leading-none tracking-[-0.035em] tabular-nums">
+              {usd(plan.price)}
+              <span className="text-[0.9375rem] font-normal tracking-normal text-fg-mute"> {plan.unit}</span>
+            </p>
+            <p className="mt-3.5 text-[0.9375rem] text-fg-soft">{plan.detail}</p>
+          </li>
+        ))}
+      </ul>
+      <PriceRows items={careExtras} />
+      <p className="mt-5 max-w-[80ch] text-[0.9375rem] text-fg-mute">{careIncludes}</p>
+    </div>
+  );
+}

@@ -1,3 +1,4 @@
+import { categories, entryCarePlan, usd } from "@/lib/pricing";
 import { apps, company, engagement, site } from "@/lib/site";
 
 /**
@@ -11,6 +12,7 @@ import { apps, company, engagement, site } from "@/lib/site";
 
 const writeToUs = site.contactEmail ? `, or email ${site.contactEmail}` : "";
 const appNames = new Intl.ListFormat("en-US").format(apps.map((app) => app.name));
+const fromPrice = (id: (typeof categories)[number]["id"]) => usd(categories.find((category) => category.id === id)!.from);
 
 export const faq = [
   {
@@ -35,7 +37,7 @@ export const faq = [
   },
   {
     question: "How much does it cost?",
-    answer: `Pricing depends on the scope of work. We set a starting price after the free ${engagement.consultationMinutes}-minute consultation, once we understand what you need.`,
+    answer: `Our prices are published on our pricing page: websites from ${fromPrice("websites")}, mobile apps from ${fromPrice("mobile")}, desktop apps from ${fromPrice("desktop")}, and care plans from ${usd(entryCarePlan.price)} ${entryCarePlan.unit}. Every quote is itemized and fixed before work starts. AI agents, strategy, and private AI are quoted after the free ${engagement.consultationMinutes}-minute consultation, once we understand what you need.`,
   },
   {
     question: "What is private AI?",

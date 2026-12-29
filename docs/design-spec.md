@@ -77,6 +77,8 @@ Headings are set in authored lines, never left to wrap by chance.
 
 **Founders page (`/founders`).** From nulle.ai/founders.html: *Built by two. For everyone who builds.* with a short introduction and four facts; the founders' quote on a stone band; a full profile for each founder (portrait up to 24rem with the scroll reveal, role, name, what they lead, bio, focus tags, LinkedIn), alternating sides; *What we believe* (three ideas) on ink; and *Ready to talk?* linking to Contact.
 
+**Pricing page (`/pricing`).** *Clear prices. No surprises.* with one lead sentence and *Request a Quote*. Beneath, the price list: one row per service (mono index, title, one sentence, *From* and its starting price, a hairline circle with a plus), each a native `<details>` that opens in place to show every price, so all prices are in the HTML and work without JavaScript. *Expand all* opens every row; Mobile apps opens first and holds a segmented switch (*Native, one platform*, *Cross-platform*, *Native, both platforms*) above one table of thin, thick, hybrid and extra-screen prices for the chosen build. AI services close the list as *Quoted*, linked to Contact. Then an example quote on stone (itemized lines, total, and the three payments), the costs clients pay providers directly as a three-column list, and *What you can count on* on ink with *Ready to price your project?*. Every price comes from `src/lib/pricing.ts`, which the FAQ, `/llms.txt` and the structured data also read; it holds published prices only.
+
 ## 7. Motion
 
 | Moment | Behaviour | Duration | Ease |
