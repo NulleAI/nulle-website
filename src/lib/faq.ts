@@ -10,7 +10,7 @@ import { apps, company, engagement, site } from "@/lib/site";
  */
 
 const writeToUs = site.contactEmail ? `, or email ${site.contactEmail}` : "";
-const appNames = apps.map((app) => app.name).join(" and ");
+const appNames = new Intl.ListFormat("en-US").format(apps.map((app) => app.name));
 
 export const faq = [
   {

@@ -1,4 +1,5 @@
 import creatorCamIcon from "@/assets/apps/creatorcam.jpg";
+import spotbakkIcon from "@/assets/apps/spotbakk.jpg";
 import wavelogsIcon from "@/assets/apps/wavelogs.jpg";
 
 /**
@@ -83,6 +84,12 @@ export const apps = [
     summary: "Private voice notes, transcribed on device, with AI summaries and chat.",
     url: "https://apps.apple.com/us/app/wavelogs-ai-voice-notes/id6759880222",
     icon: wavelogsIcon,
+  },
+  {
+    name: "Spotbakk",
+    summary: "Turns a loan between friends into a repayment plan you both agree on.",
+    url: "https://apps.apple.com/us/app/spotbakk-by-nulle/id6841777892",
+    icon: spotbakkIcon,
   },
 ] as const;
 
