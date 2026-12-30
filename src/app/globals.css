@@ -86,12 +86,6 @@
     background-color: var(--color-ink);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
-
   body {
     font-family: var(--font-sans);
     font-size: 1.0625rem;

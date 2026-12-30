@@ -3,6 +3,39 @@
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 /**
+ * Smooth scrolling between sections, on only once the page has loaded.
+ *
+ * While loading, the browser takes a direct link (/#contact) to its section.
+ * Were that trip animated, ScrollTrigger's first refresh would cut it short
+ * and leave the page wherever it had reached. Every refresh also measures
+ * from the top of the page, so smooth scrolling pauses while one runs.
+ */
+function smoothScrolling() {
+  const { style } = document.documentElement;
+  const pause = () => {
+    style.scrollBehavior = "auto";
+  };
+  const resume = () => {
+    style.scrollBehavior = "smooth";
+  };
+  const start = () => {
+    ScrollTrigger.addEventListener("refreshInit", pause);
+    ScrollTrigger.addEventListener("refresh", resume);
+    resume();
+  };
+
+  if (document.readyState === "complete") start();
+  else window.addEventListener("load", start, { once: true });
+
+  return () => {
+    window.removeEventListener("load", start);
+    ScrollTrigger.removeEventListener("refreshInit", pause);
+    ScrollTrigger.removeEventListener("refresh", resume);
+    style.removeProperty("scroll-behavior");
+  };
+}
+
+/**
  * The page's scroll choreography, driven by data attributes so every
  * section can stay a server component:
  *
@@ -111,6 +144,8 @@ export function ScrollMotion() {
           scrollTrigger: { trigger: rule, start: "top 88%", once: true },
         });
       }
+
+      return smoothScrolling();
     });
 
     // Web fonts change line heights; re-measure once they land.
