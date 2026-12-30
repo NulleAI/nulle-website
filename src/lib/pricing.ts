@@ -265,6 +265,13 @@ export const categories = [
 
 export type CategoryId = (typeof categories)[number]["id"];
 
+const softwareIds: readonly CategoryId[] = ["websites", "backend", "mobile", "desktop"];
+
+/** What the custom software page lists: builds that are paid for once, cheapest first. */
+export const softwareStartingPrices = categories
+  .filter((category) => softwareIds.includes(category.id))
+  .sort((a, b) => a.from - b.from);
+
 /** A sample itemized quote, built from the prices above. */
 const exampleLines: { name: string; price: number }[] = [
   { name: "Mobile app, cross-platform thin client", price: mobileBuilds[1].prices.thin },

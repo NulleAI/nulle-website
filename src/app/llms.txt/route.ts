@@ -30,7 +30,8 @@ function body(): string {
     "## Services",
     "",
     ...services.map(
-      (service) => `- [${service.title}](${site.url}/#expertise): ${service.summary} Includes: ${service.includes.join(", ")}.`,
+      (service) =>
+        `- [${service.title}](${site.url}${"page" in service ? service.page.path : "/#expertise"}): ${service.summary} Includes: ${service.includes.join(", ")}.`,
     ),
     "",
     "## Working with Nulle",

@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 
+import { servicePages } from "@/lib/services";
 import { address, legalNavigation, navigation, site } from "@/lib/site";
 
 import { InstagramIcon } from "@/components/ui/Icons";
@@ -52,6 +53,13 @@ export async function Footer() {
                   Founders
                 </Link>
               </li>
+              {servicePages.map(({ page }) => (
+                <li key={page.path}>
+                  <Link href={page.path} className="nav-link">
+                    {page.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
 

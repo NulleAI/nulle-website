@@ -3,7 +3,9 @@
  * data and /llms.txt describe the same four services from this list, so
  * the page and what search engines read never drift apart.
  *
- * `id` matches the "need" options in the contact form.
+ * `id` matches the "need" options in the contact form. A service with a
+ * `page` has its own page, which the Expertise section, footer, sitemap,
+ * structured data and /llms.txt link to.
  */
 export const services = [
   {
@@ -59,5 +61,33 @@ export const services = [
       "Internal platforms",
     ],
     platforms: true,
+    page: {
+      path: "/services/custom-software",
+      heading: "Custom software and mobile app development in Atlanta",
+      /** The browser tab and search result title. */
+      title: "Custom software and app developers in Atlanta",
+      description:
+        "iPhone and Android apps, websites, desktop apps and the systems behind them, built in Atlanta with AI where it helps. Published prices, fixed quotes.",
+      /** The footer link. */
+      label: "Custom software",
+      /** The link from the Expertise section. */
+      more: "How we build software and apps",
+      /** ISO date the content last changed, set by hand. */
+      updated: "2026-12-30",
+    },
   },
 ] as const;
+
+export type Service = (typeof services)[number];
+export type ServiceWithPage = Extract<Service, { page: object }>;
+
+/** The services that have their own page. */
+export const servicePages = services.filter((service): service is ServiceWithPage => "page" in service);
+
+function servicePage<Id extends ServiceWithPage["id"]>(id: Id) {
+  const service = servicePages.find((candidate) => candidate.id === id);
+  if (!service) throw new Error(`No service page "${id}"`);
+  return service;
+}
+
+export const softwareService = servicePage("software");
