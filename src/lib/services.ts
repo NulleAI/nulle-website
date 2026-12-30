@@ -1,3 +1,5 @@
+import { aiReceptionist, usd } from "./pricing";
+
 /**
  * What Nulle offers. The Expertise section shows these; the structured
  * data and /llms.txt describe the same four services from this list, so
@@ -21,6 +23,19 @@ export const services = [
       "Lead qualification",
       "Business process automation",
     ],
+    page: {
+      path: "/services/ai-agents",
+      heading: "AI agents and automation for small businesses in Atlanta",
+      /** The browser tab and search result title. */
+      title: "AI agents and automation in Atlanta",
+      description: `AI receptionists, support agents, scheduling and lead handling for small businesses in Atlanta and the Southeast. Receptionists start at ${usd(aiReceptionist.setup)} for setup.`,
+      /** The footer link. */
+      label: "AI agents",
+      /** The link from the Expertise section. */
+      more: "How our AI agents work",
+      /** ISO date the content last changed, set by hand. */
+      updated: "2026-12-30",
+    },
   },
   {
     id: "strategy",
@@ -64,15 +79,11 @@ export const services = [
     page: {
       path: "/services/custom-software",
       heading: "Custom software and mobile app development in Atlanta",
-      /** The browser tab and search result title. */
       title: "Custom software and app developers in Atlanta",
       description:
         "iPhone and Android apps, websites, desktop apps and the systems behind them, built in Atlanta with AI where it helps. Published prices, fixed quotes.",
-      /** The footer link. */
       label: "Custom software",
-      /** The link from the Expertise section. */
       more: "How we build software and apps",
-      /** ISO date the content last changed, set by hand. */
       updated: "2026-12-30",
     },
   },
@@ -90,4 +101,5 @@ function servicePage<Id extends ServiceWithPage["id"]>(id: Id) {
   return service;
 }
 
+export const agentsService = servicePage("agents");
 export const softwareService = servicePage("software");

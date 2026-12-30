@@ -20,6 +20,20 @@ type ServicePageProps = {
   closing: { title: string; body: string };
 };
 
+/** The stages of a project, numbered. */
+export function StepList({ steps }: { steps: { title: string; detail: string }[] }) {
+  return (
+    <ol className="list-decimal space-y-2.5 pl-5 marker:text-fg-mute">
+      {steps.map((step) => (
+        <li key={step.title} className="max-w-[62ch]">
+          <strong className="font-medium text-fg">{step.title} </strong>
+          {step.detail}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /** Shared layout for service pages: what the service is, the detail, then how to start. */
 export function ServicePage({ service, lead, sections, closing }: ServicePageProps) {
   return (

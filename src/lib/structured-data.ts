@@ -267,10 +267,28 @@ function startingOffer(item: { name: string; detail: string; from: number; month
   };
 }
 
+/** The receptionist: setup is paid once, and running it is paid monthly. */
+const receptionistOffers = [
+  startingOffer({
+    name: `${aiReceptionist.name}, setup`,
+    detail: `${aiReceptionist.points.join(". ")}.`,
+    from: aiReceptionist.setup,
+  }),
+  startingOffer({
+    name: `${aiReceptionist.name}, monthly service`,
+    detail: aiReceptionist.monthlyDetail,
+    from: aiReceptionist.monthly,
+    monthly: true,
+  }),
+];
+
 /** The starting prices each service page shows. */
-const servicePrices = {
-  software: softwareStartingPrices,
-} satisfies Record<ServiceWithPage["id"], object>;
+const serviceOffers: Record<ServiceWithPage["id"], object[]> = {
+  agents: receptionistOffers,
+  software: softwareStartingPrices.map((category) =>
+    startingOffer({ name: category.title, detail: category.summary, from: category.from }),
+  ),
+};
 
 /** The pricing page: every published price, as one offer catalog. */
 export function pricingStructuredData() {
@@ -304,17 +322,7 @@ export function pricingStructuredData() {
         ...carePlans.map((plan) => offer({ ...plan, detail: `${plan.points.join(". ")}.` })),
         offer(yearlyCarePlan),
         ...careExtras.map(offer),
-        startingOffer({
-          name: `${aiReceptionist.name}, setup`,
-          detail: `${aiReceptionist.points.join(". ")}.`,
-          from: aiReceptionist.setup,
-        }),
-        startingOffer({
-          name: `${aiReceptionist.name}, monthly service`,
-          detail: aiReceptionist.monthlyDetail,
-          from: aiReceptionist.monthly,
-          monthly: true,
-        }),
+        ...receptionistOffers,
         startingOffer({
           name: aiAssessment.name,
           detail: `${aiAssessment.points.join(". ")}.`,
@@ -344,9 +352,7 @@ export function serviceStructuredData(service: ServiceWithPage) {
     },
     {
       ...serviceNode(service),
-      offers: servicePrices[service.id].map((category) =>
-        startingOffer({ name: category.title, detail: category.summary, from: category.from }),
-      ),
+      offers: serviceOffers[service.id],
     },
     ...(service.id === "software" ? appNodes() : []),
     organization({ withServices: false }),
