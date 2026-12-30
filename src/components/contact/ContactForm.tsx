@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { startTransition, Suspense, useActionState, useEffect, useId, useRef, useState } from "react";
 
 import { requestFormToken, submitContact } from "@/app/actions/contact";
 import { Arrow } from "@/components/ui/Arrow";
@@ -24,6 +25,26 @@ type ContactFormProps = {
 };
 
 const initialState: ContactState = { status: "idle" };
+
+/**
+ * Selects the request type named by a link such as /?intent=quote#contact.
+ * The parameter is then dropped from the address: the form stays mounted
+ * between pages, so coming back must not undo a choice made since.
+ */
+function IntentFromLink({ setValues }: { setValues: React.Dispatch<React.SetStateAction<ContactValues>> }) {
+  const requested = useSearchParams().get("intent");
+
+  useEffect(() => {
+    const intent = intents.find((candidate) => candidate.id === requested)?.id;
+    if (!intent) return;
+    setValues((current) => ({ ...current, intent }));
+    const address = new URL(window.location.href);
+    address.searchParams.delete("intent");
+    window.history.replaceState(null, "", address);
+  }, [requested, setValues]);
+
+  return null;
+}
 
 export function ContactForm({ schedulingUrl }: ContactFormProps) {
   const id = useId();
@@ -138,6 +159,11 @@ export function ContactForm({ schedulingUrl }: ContactFormProps) {
       aria-label="Contact Nulle"
       className="flex flex-col gap-9"
     >
+      {/* Its own boundary, so the rest of the form stays in the static HTML. */}
+      <Suspense fallback={null}>
+        <IntentFromLink setValues={setValues} />
+      </Suspense>
+
       {/* Request type: the section's two calls to action */}
       <fieldset>
         <legend className="label">I’d like to</legend>

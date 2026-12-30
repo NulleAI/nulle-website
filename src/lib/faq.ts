@@ -1,3 +1,4 @@
+import { aiPriceSummary, aiReceptionistPrice, categories, entryCarePlan, usd } from "@/lib/pricing";
 import { apps, company, engagement, site } from "@/lib/site";
 
 /**
@@ -11,6 +12,7 @@ import { apps, company, engagement, site } from "@/lib/site";
 
 const writeToUs = site.contactEmail ? `, or email ${site.contactEmail}` : "";
 const appNames = new Intl.ListFormat("en-US").format(apps.map((app) => app.name));
+const fromPrice = (id: (typeof categories)[number]["id"]) => usd(categories.find((category) => category.id === id)!.from);
 
 export const faq = [
   {
@@ -35,7 +37,7 @@ export const faq = [
   },
   {
     question: "How much does it cost?",
-    answer: `Pricing depends on the scope of work. We set a starting price after the free ${engagement.consultationMinutes}-minute consultation, once we understand what you need.`,
+    answer: `Our prices are published on our pricing page: websites from ${fromPrice("websites")}, mobile apps from ${fromPrice("mobile")}, desktop apps from ${fromPrice("desktop")}, and monthly care plans from ${usd(entryCarePlan.price)}. ${aiPriceSummary} Every quote is itemized and fixed before work starts. Private AI and other AI projects are quoted after the free ${engagement.consultationMinutes}-minute consultation, once we understand what you need.`,
   },
   {
     question: "What is private AI?",
@@ -44,8 +46,7 @@ export const faq = [
   },
   {
     question: "Can Nulle set up an AI receptionist for my business?",
-    answer:
-      "Yes. AI receptionists are part of our AI agents and automation work, alongside customer support agents, automated scheduling, lead qualification, and business process automation. Calls are answered, questions handled, and appointments booked, without adding to your team’s day.",
+    answer: `Yes. AI receptionists are part of our AI agents and automation work, alongside customer support agents, automated scheduling, lead qualification, and business process automation. Calls are answered, questions handled, and appointments booked, without adding to your team’s day. Prices start at ${aiReceptionistPrice}.`,
   },
   {
     question: "Do you build iOS and Android apps?",
