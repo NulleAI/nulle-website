@@ -18,6 +18,7 @@ import {
   priceLabel,
   usd,
   websites,
+  yearlyCarePlan,
   type CategoryId,
   type PriceItem,
 } from "@/lib/pricing";
@@ -84,7 +85,12 @@ export function PriceList({ consultationMinutes }: { consultationMinutes: number
               <span className="mt-2 block text-[1.75rem] font-medium leading-none tracking-[-0.03em] tabular-nums">
                 {usd(category.from)}
                 {"unit" in category && (
-                  <span className="text-[0.9375rem] font-normal tracking-normal text-fg-mute"> {category.unit}</span>
+                  <>
+                    {" "}
+                    <span className="whitespace-nowrap text-[0.9375rem] font-normal tracking-normal text-fg-mute">
+                      {category.unit}
+                    </span>
+                  </>
                 )}
               </span>
             </span>
@@ -231,18 +237,35 @@ function MobilePrices() {
 function CarePlans() {
   return (
     <div>
-      <ul className="grid border-t border-line md:grid-cols-3">
+      <ul className="grid gap-x-6 md:grid-cols-2">
         {carePlans.map((plan) => (
-          <li key={plan.name} className="border-b border-line py-6 pr-6 md:border-b-0">
-            <p className="label">{plan.name}</p>
-            <p className="mt-4 text-[2rem] font-medium leading-none tracking-[-0.035em] tabular-nums">
+          <li key={plan.name} className="border-t border-line-strong pb-8 pr-6 pt-7">
+            <h4 className="text-[1.25rem] font-medium leading-tight tracking-[-0.02em]">{plan.name}</h4>
+            <p className="mt-4 text-[2.75rem] font-medium leading-none tracking-[-0.04em] tabular-nums">
               {usd(plan.price)}
-              <span className="text-[0.9375rem] font-normal tracking-normal text-fg-mute"> {plan.unit}</span>
+              <span className="text-[1rem] font-normal tracking-normal text-fg-mute"> {plan.unit}</span>
             </p>
-            <p className="mt-3.5 text-[0.9375rem] text-fg-soft">{plan.detail}</p>
+            <ul className="mt-4 space-y-1 text-[1rem] text-fg-soft">
+              {plan.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
           </li>
         ))}
       </ul>
+
+      {/* The yearly plan, set apart from the monthly prices. */}
+      <div className="theme-stone flex flex-wrap items-center justify-between gap-x-12 gap-y-4 rounded-xl px-6 py-7 md:px-8">
+        <div className="min-w-0 flex-[1_1_18rem]">
+          <h4 className="text-[1.125rem] font-medium leading-snug tracking-[-0.02em]">Don&rsquo;t need a monthly plan?</h4>
+          <p className="mt-1.5 max-w-[62ch] text-[1rem] leading-normal text-fg-soft">{yearlyCarePlan.detail}</p>
+        </div>
+        <p className="text-[1.125rem] font-medium tabular-nums">
+          {usd(yearlyCarePlan.price)} once {yearlyCarePlan.unit}
+        </p>
+      </div>
+
+      <h4 className="label pb-4 pt-8">Add to any plan</h4>
       <PriceRows items={careExtras} />
       <p className="mt-5 max-w-[80ch] text-[0.9375rem] text-fg-mute">{careIncludes}</p>
     </div>

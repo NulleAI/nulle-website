@@ -118,21 +118,29 @@ export const backendAddOns: PriceItem[] = [
   { name: "Email notifications (Resend)", detail: "Sending domain setup and up to 5 email templates", price: 700 },
 ];
 
-export const carePlans: (PriceItem & { unit: PriceUnit })[] = [
+/** The monthly care plans. The yearly one is kept apart, so prices for a month and a year never sit side by side. */
+export const carePlans: { name: string; points: string[]; price: number; unit: PriceUnit }[] = [
   {
-    name: "Essentials",
-    detail: "6 change hours a year. Replies by the next business day.",
-    price: 1500,
-    unit: "a year",
+    name: "Growth",
+    points: ["5 change hours a month", "Replies the same business day"],
+    price: 800,
+    unit: "a month",
   },
-  { name: "Growth", detail: "5 change hours a month. Replies the same business day.", price: 800, unit: "a month" },
   {
     name: "Priority",
-    detail: "10 change hours a month. Replies within 4 business hours, downtime included.",
+    points: ["10 change hours a month", "Replies within 4 business hours, downtime included"],
     price: 1500,
     unit: "a month",
   },
 ];
+
+export const yearlyCarePlan: PriceItem & { unit: PriceUnit } = {
+  name: "Essentials",
+  detail:
+    "Essentials is one payment for the whole year, with 6 change hours to use across it. Replies by the next business day.",
+  price: 1500,
+  unit: "a year",
+};
 
 export const careExtras: PriceItem[] = [
   {
@@ -173,10 +181,8 @@ export const providerCosts: { service: string; cost: string }[] = [
 
 const lowest = (prices: number[]) => Math.min(...prices);
 
-/** The care plan that costs least over a year, whatever its billing period. */
-export const entryCarePlan = carePlans.reduce((low, plan) =>
-  plan.price * (plan.unit === "a month" ? 12 : 1) < low.price * (low.unit === "a month" ? 12 : 1) ? plan : low,
-);
+/** The monthly care plan that costs least: the starting price for care plans. */
+export const entryCarePlan = carePlans.reduce((low, plan) => (plan.price < low.price ? plan : low));
 
 /** The summary rows of the price list, each with its starting price. */
 export const categories = [
@@ -213,7 +219,8 @@ export const categories = [
     id: "care",
     index: "05",
     title: "Care plans",
-    summary: "Updates, security fixes, monitoring and change hours after launch.",
+    // "Monthly plans" keeps the starting price accurate: the yearly plan costs less over a year.
+    summary: "Monthly plans for updates, security fixes, monitoring and change hours after launch.",
     from: entryCarePlan.price,
     unit: entryCarePlan.unit,
   },

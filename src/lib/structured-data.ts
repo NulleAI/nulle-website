@@ -9,6 +9,7 @@ import {
   mobileBuilds,
   mobileKinds,
   websites,
+  yearlyCarePlan,
   type PriceItem,
 } from "@/lib/pricing";
 import { services } from "@/lib/services";
@@ -275,7 +276,8 @@ export function pricingStructuredData() {
         ...desktop.map(offer),
         offer(backendCore),
         ...backendAddOns.map(offer),
-        ...carePlans.map(offer),
+        ...carePlans.map((plan) => offer({ ...plan, detail: `${plan.points.join(". ")}.` })),
+        offer(yearlyCarePlan),
         ...careExtras.map(offer),
       ],
     },

@@ -37,7 +37,7 @@ export const faq = [
   },
   {
     question: "How much does it cost?",
-    answer: `Our prices are published on our pricing page: websites from ${fromPrice("websites")}, mobile apps from ${fromPrice("mobile")}, desktop apps from ${fromPrice("desktop")}, and care plans from ${usd(entryCarePlan.price)} ${entryCarePlan.unit}. Every quote is itemized and fixed before work starts. AI agents, strategy, and private AI are quoted after the free ${engagement.consultationMinutes}-minute consultation, once we understand what you need.`,
+    answer: `Our prices are published on our pricing page: websites from ${fromPrice("websites")}, mobile apps from ${fromPrice("mobile")}, desktop apps from ${fromPrice("desktop")}, and monthly care plans from ${usd(entryCarePlan.price)}. Every quote is itemized and fixed before work starts. AI agents, strategy, and private AI are quoted after the free ${engagement.consultationMinutes}-minute consultation, once we understand what you need.`,
   },
   {
     question: "What is private AI?",
