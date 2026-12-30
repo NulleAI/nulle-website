@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AnswerTable, BulletList } from "@/components/site/AnswerPage";
-import { ServicePage } from "@/components/site/ServicePage";
+import { ServicePage, StepList } from "@/components/site/ServicePage";
 import { AppTiles } from "@/components/ui/AppTiles";
 import { mobileAppCost } from "@/lib/answers";
 import { pageMetadata } from "@/lib/metadata";
@@ -98,14 +98,7 @@ export default function CustomSoftwarePage() {
           heading: "How a project runs",
           body: (
             <>
-              <ol className="list-decimal space-y-2.5 pl-5 marker:text-fg-mute">
-                {steps.map((step) => (
-                  <li key={step.title} className="max-w-[62ch]">
-                    <strong className="font-medium text-fg">{step.title} </strong>
-                    {step.detail}
-                  </li>
-                ))}
-              </ol>
+              <StepList steps={steps} />
               <p>
                 Payments follow the work. Under $5,000, it&rsquo;s half to start and half at launch. Above that,
                 it&rsquo;s {payments}.
