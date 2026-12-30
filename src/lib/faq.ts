@@ -1,3 +1,4 @@
+import { receptionistCost } from "@/lib/answers";
 import { aiPriceSummary, aiReceptionistPrice, categories, entryCarePlan, usd } from "@/lib/pricing";
 import { apps, company, engagement, site } from "@/lib/site";
 
@@ -7,7 +8,8 @@ import { apps, company, engagement, site } from "@/lib/site";
  * The homepage shows these and the FAQPage structured data repeats them
  * word for word, which is what search engines expect. Every answer comes
  * from facts stated elsewhere on the site or confirmed by Nulle; add
- * nothing here that the business has not said.
+ * nothing here that the business has not said. A `link` shows under the
+ * answer and is not part of its text.
  */
 
 const writeToUs = site.contactEmail ? `, or email ${site.contactEmail}` : "";
@@ -47,6 +49,7 @@ export const faq = [
   {
     question: "Can Nulle set up an AI receptionist for my business?",
     answer: `Yes. AI receptionists are part of our AI agents and automation work, alongside customer support agents, automated scheduling, lead qualification, and business process automation. Calls are answered, questions handled, and appointments booked, without adding to your team’s day. Prices start at ${aiReceptionistPrice}.`,
+    link: { label: "What an AI receptionist costs, compared", href: receptionistCost.path },
   },
   {
     question: "Do you build iOS and Android apps?",

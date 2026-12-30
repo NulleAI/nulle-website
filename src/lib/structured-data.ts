@@ -1,3 +1,4 @@
+import type { Answer } from "@/lib/answers";
 import { faq } from "@/lib/faq";
 import { founders, type Founder } from "@/lib/founders";
 import {
@@ -313,6 +314,38 @@ export function pricingStructuredData() {
           from: aiAssessment.price,
         }),
       ],
+    },
+    organization({ withServices: false }),
+    website(),
+  ]);
+}
+
+/** An answer page: one question, answered as an article by Nulle. */
+export function answerStructuredData(answer: Answer) {
+  const url = `${site.url}${answer.path}`;
+  return graph([
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: `${answer.title} — ${site.name}`,
+      description: answer.description,
+      isPartOf: { "@id": id.website },
+      mainEntity: { "@id": `${url}#article` },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "Article",
+      "@id": `${url}#article`,
+      headline: answer.question,
+      description: answer.description,
+      datePublished: answer.published,
+      dateModified: answer.updated,
+      author: { "@id": id.organization },
+      publisher: { "@id": id.organization },
+      mainEntityOfPage: { "@id": `${url}#webpage` },
+      image: `${site.url}/opengraph-image`,
+      inLanguage: "en-US",
     },
     organization({ withServices: false }),
     website(),
