@@ -5,6 +5,8 @@ import { useState } from "react";
 
 import { Arrow } from "@/components/ui/Arrow";
 import {
+  aiAssessment,
+  aiReceptionist,
   backendAddOns,
   backendCore,
   careExtras,
@@ -49,6 +51,7 @@ export function PriceList({ consultationMinutes }: { consultationMinutes: number
     desktop: <PriceRows items={desktop} />,
     backend: <PriceRows items={[backendCore, ...backendAddOns]} />,
     care: <CarePlans />,
+    ai: <AiServices consultationMinutes={consultationMinutes} />,
   };
 
   return (
@@ -115,26 +118,6 @@ export function PriceList({ consultationMinutes }: { consultationMinutes: number
           <div className="pb-12 md:pl-20">{panels[category.id]}</div>
         </details>
       ))}
-
-      {/* AI services have no list price: they are scoped in the consultation. */}
-      <div className="grid grid-cols-[2.5rem_minmax(0,1fr)_2.75rem] items-center gap-x-6 gap-y-3 border-b border-line py-7 md:grid-cols-[3.5rem_minmax(0,4fr)_minmax(0,5fr)_minmax(0,2fr)_2.75rem] md:py-8">
-        <span className="label">06</span>
-        <h3 className="text-[clamp(1.625rem,2.4vw,2.25rem)] leading-[1.05] tracking-[-0.035em]">AI services</h3>
-        <span className="col-span-2 col-start-2 row-start-2 text-[1rem] leading-normal text-fg-soft md:col-span-1 md:col-start-auto md:row-start-auto">
-          AI agents, strategy and private AI, scoped together in a free {consultationMinutes}-minute consultation.
-        </span>
-        <span className="col-span-2 col-start-2 row-start-3 md:col-span-1 md:col-start-auto md:row-start-auto md:text-right">
-          <span className="label block">Price</span>
-          <span className="mt-2 block text-[1.75rem] font-medium leading-none tracking-[-0.03em]">Quoted</span>
-        </span>
-        <Link
-          href="/#contact"
-          aria-label="Book a free consultation"
-          className="col-start-3 row-start-1 flex size-11 items-center justify-center rounded-full border border-line-strong transition-colors duration-300 hover:bg-fg hover:text-bg md:col-start-auto md:row-start-auto"
-        >
-          <Arrow />
-        </Link>
-      </div>
     </div>
   );
 }
@@ -245,11 +228,7 @@ function CarePlans() {
               {usd(plan.price)}
               <span className="text-[1rem] font-normal tracking-normal text-fg-mute"> {plan.unit}</span>
             </p>
-            <ul className="mt-4 space-y-1 text-[1rem] text-fg-soft">
-              {plan.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
+            <Points items={plan.points} />
           </li>
         ))}
       </ul>
@@ -269,5 +248,66 @@ function CarePlans() {
       <PriceRows items={careExtras} />
       <p className="mt-5 max-w-[80ch] text-[0.9375rem] text-fg-mute">{careIncludes}</p>
     </div>
+  );
+}
+
+function AiServices({ consultationMinutes }: { consultationMinutes: number }) {
+  return (
+    <div>
+      <ul className="grid gap-x-6 md:grid-cols-2">
+        <li className="border-t border-line-strong pb-8 pr-6 pt-7">
+          <StartingPrice name={aiReceptionist.name} price={aiReceptionist.setup} note="setup, paid once" />
+          <Points items={aiReceptionist.points} />
+          <p className="mt-6 text-[1.25rem] font-medium leading-tight tracking-[-0.02em] tabular-nums">
+            Then from {usd(aiReceptionist.monthly)}
+            <span className="text-[1rem] font-normal tracking-normal text-fg-mute"> a month</span>
+          </p>
+          <p className="mt-2 max-w-[48ch] text-[1rem] text-fg-soft">{aiReceptionist.monthlyDetail}</p>
+        </li>
+        <li className="border-t border-line-strong pb-8 pr-6 pt-7">
+          <StartingPrice name={aiAssessment.name} price={aiAssessment.price} note="paid once" />
+          <Points items={aiAssessment.points} />
+        </li>
+      </ul>
+
+      {/* Everything without a published price, and the way to get one. */}
+      <div className="theme-stone flex flex-wrap items-center justify-between gap-x-12 gap-y-6 rounded-xl px-6 py-7 md:px-8">
+        <div className="min-w-0 flex-[1_1_18rem]">
+          <h4 className="text-[1.125rem] font-medium leading-snug tracking-[-0.02em]">Need something else?</h4>
+          <p className="mt-1.5 max-w-[62ch] text-[1rem] leading-normal text-fg-soft">
+            Private AI and other AI projects are quoted after a free {consultationMinutes}-minute consultation. So are
+            assessments for larger teams, and receptionists that need more systems, a second language, or healthcare or
+            legal calls.
+          </p>
+        </div>
+        <Link href="/#contact" className="btn btn-primary">
+          Book a free consultation
+          <Arrow />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function StartingPrice({ name, price, note }: { name: string; price: number; note: string }) {
+  return (
+    <>
+      <h4 className="text-[1.25rem] font-medium leading-tight tracking-[-0.02em]">{name}</h4>
+      <p className="label mt-4">From</p>
+      <p className="mt-2 text-[2.75rem] font-medium leading-none tracking-[-0.04em] tabular-nums">
+        {usd(price)}
+        <span className="text-[1rem] font-normal tracking-normal text-fg-mute"> {note}</span>
+      </p>
+    </>
+  );
+}
+
+function Points({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="mt-4 space-y-1 text-[1rem] text-fg-soft">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
   );
 }

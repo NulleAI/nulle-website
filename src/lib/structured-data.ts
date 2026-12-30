@@ -1,6 +1,8 @@
 import { faq } from "@/lib/faq";
 import { founders, type Founder } from "@/lib/founders";
 import {
+  aiAssessment,
+  aiReceptionist,
   backendAddOns,
   backendCore,
   careExtras,
@@ -247,6 +249,21 @@ function offer(item: Pick<PriceItem, "name" | "detail" | "price" | "unit">) {
   };
 }
 
+/** An offer whose published price is a starting price, not a fixed one. */
+function startingOffer(item: { name: string; detail: string; from: number; monthly?: boolean }) {
+  return {
+    "@type": "Offer",
+    priceSpecification: {
+      "@type": item.monthly ? "UnitPriceSpecification" : "PriceSpecification",
+      minPrice: item.from,
+      priceCurrency: "USD",
+      ...(item.monthly ? { unitText: "month" } : {}),
+    },
+    itemOffered: { "@type": "Service", name: item.name, description: item.detail },
+    seller: { "@id": id.organization },
+  };
+}
+
 /** The pricing page: every published price, as one offer catalog. */
 export function pricingStructuredData() {
   const mobileOffers = mobileBuilds.flatMap((build) =>
@@ -279,6 +296,22 @@ export function pricingStructuredData() {
         ...carePlans.map((plan) => offer({ ...plan, detail: `${plan.points.join(". ")}.` })),
         offer(yearlyCarePlan),
         ...careExtras.map(offer),
+        startingOffer({
+          name: `${aiReceptionist.name}, setup`,
+          detail: `${aiReceptionist.points.join(". ")}.`,
+          from: aiReceptionist.setup,
+        }),
+        startingOffer({
+          name: `${aiReceptionist.name}, monthly service`,
+          detail: aiReceptionist.monthlyDetail,
+          from: aiReceptionist.monthly,
+          monthly: true,
+        }),
+        startingOffer({
+          name: aiAssessment.name,
+          detail: `${aiAssessment.points.join(". ")}.`,
+          from: aiAssessment.price,
+        }),
       ],
     },
     organization({ withServices: false }),

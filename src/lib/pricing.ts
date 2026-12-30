@@ -166,6 +166,36 @@ export const careExtras: PriceItem[] = [
 export const careIncludes =
   "Every plan includes security and dependency updates, uptime monitoring and a short monthly report. Support runs 9 a.m. to 6 p.m. Eastern Time, Monday to Friday.";
 
+/**
+ * AI services with a starting price. Setup is paid once and the monthly
+ * price follows it, so the two are kept apart and never shown as one figure.
+ */
+export const aiReceptionist = {
+  name: "AI receptionist",
+  setup: 1750,
+  points: [
+    "One phone number, one calendar and up to 20 common questions",
+    "Handoff to a person, and testing with real calls",
+  ],
+  monthly: 350,
+  monthlyDetail:
+    "We review calls, fix wrong answers and make small changes. You pay the phone and AI providers directly for calls.",
+} as const;
+
+export const aiAssessment = {
+  name: "AI readiness assessment",
+  price: 2100,
+  points: [
+    "For a business of up to about 15 people",
+    "Up to 3 staff interviews and 5 workflows",
+    "Finished within two weeks",
+  ],
+} as const;
+
+/** The AI starting prices in words, for the FAQ and /llms.txt. */
+export const aiReceptionistPrice = `${usd(aiReceptionist.setup)} for setup, paid once, then ${usd(aiReceptionist.monthly)} a month plus call charges`;
+export const aiPriceSummary = `AI receptionists start at ${aiReceptionistPrice}. AI readiness assessments start at ${usd(aiAssessment.price)}.`;
+
 /** Fees the client pays each provider directly, at the provider's published rates. */
 export const providerCosts: { service: string; cost: string }[] = [
   { service: "Hosting (DigitalOcean)", cost: "From about $32 a month" },
@@ -223,6 +253,13 @@ export const categories = [
     summary: "Monthly plans for updates, security fixes, monitoring and change hours after launch.",
     from: entryCarePlan.price,
     unit: entryCarePlan.unit,
+  },
+  {
+    id: "ai",
+    index: "06",
+    title: "AI services",
+    summary: "AI receptionists and readiness assessments. Private AI and other AI projects are quoted.",
+    from: lowest([aiReceptionist.setup, aiAssessment.price]),
   },
 ] as const;
 

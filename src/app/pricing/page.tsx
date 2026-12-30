@@ -17,7 +17,7 @@ import { pricingStructuredData } from "@/lib/structured-data";
 export const metadata: Metadata = pageMetadata({
   title: "Pricing",
   description:
-    "Published prices for websites, mobile apps, desktop apps, backends and care plans from Nulle. Every quote is itemized and fixed before work starts.",
+    "Published prices for websites, apps, backends, care plans and AI services from Nulle. Every quote is itemized and fixed before work starts.",
   path: "/pricing",
 });
 

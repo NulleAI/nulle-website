@@ -1,5 +1,5 @@
 import { faq } from "@/lib/faq";
-import { categories, usd } from "@/lib/pricing";
+import { aiPriceSummary, categories, usd } from "@/lib/pricing";
 import { founders } from "@/lib/founders";
 import { services } from "@/lib/services";
 import { address, apps, company, engagement, site } from "@/lib/site";
@@ -36,7 +36,7 @@ function body(): string {
     "",
     `- Every engagement starts with a free ${engagement.consultationMinutes}-minute consultation: ${site.url}/#contact`,
     `- Typical timelines run ${engagement.typicalTimeline}, set during the consultation and depending on the scope of work.`,
-    `- Published prices: ${site.url}/pricing. Every quote is itemized and fixed before work starts; AI agents, strategy, and private AI are quoted after the consultation.`,
+    `- Published prices: ${site.url}/pricing. Every quote is itemized and fixed before work starts. ${aiPriceSummary} Private AI and other AI projects are quoted after the consultation.`,
     "",
     "## Pricing",
     "",
