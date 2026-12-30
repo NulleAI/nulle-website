@@ -51,6 +51,30 @@ export default function PrivateAiPage() {
           ),
         },
         {
+          heading: "What teams use it for",
+          body: (
+            <>
+              <BulletList
+                items={[
+                  {
+                    lead: "Finding answers.",
+                    text: "Look something up in your own policies, guides and records, without searching folder by folder.",
+                  },
+                  {
+                    lead: "Reviewing long documents.",
+                    text: "Get a summary of a contract or record, with the sections that need a closer look.",
+                  },
+                  {
+                    lead: "Drafting paperwork.",
+                    text: "Turn rough notes into a first draft of a letter, report or visit summary.",
+                  },
+                ]}
+              />
+              <p>Someone on your team checks each summary and draft before it&rsquo;s used.</p>
+            </>
+          ),
+        },
+        {
           heading: "Where it runs",
           body: (
             <>
