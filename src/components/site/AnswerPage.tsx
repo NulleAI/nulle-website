@@ -1,5 +1,6 @@
+import Link from "next/link";
+
 import type { Answer } from "@/lib/answers";
-import { site } from "@/lib/site";
 import { answerStructuredData } from "@/lib/structured-data";
 
 import { Footer } from "./Footer";
@@ -27,7 +28,12 @@ export function AnswerPage({ answer, lead, sections }: AnswerPageProps) {
       <main id="main" data-header-theme="light" className="theme-light">
         <article className="shell pb-[clamp(5rem,10vw,9rem)] pt-[clamp(8rem,14vw,12rem)]">
           <p className="label flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span>By {site.name}</span>
+            <span>
+              By{" "}
+              <Link href="/founders" className="underline decoration-line-strong underline-offset-4 hover:text-fg">
+                {answer.author}
+              </Link>
+            </span>
             <span aria-hidden="true" className="h-px w-6 bg-current opacity-50" />
             <span>
               Updated <time dateTime={answer.updated}>{longDate.format(new Date(answer.updated))}</time>

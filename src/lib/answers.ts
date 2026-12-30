@@ -11,6 +11,8 @@ export type Answer = {
   /** The browser tab and search result title. */
   title: string;
   description: string;
+  /** A founder's name, as written in src/lib/founders.ts. */
+  author: string;
   /** ISO dates. */
   published: string;
   updated: string;
@@ -21,6 +23,7 @@ export const receptionistCost: Answer = {
   question: "How much does an AI receptionist cost for a small business?",
   title: "How much does an AI receptionist cost?",
   description: "What an AI receptionist costs a small business, what changes the price, and how to compare two quotes.",
+  author: "Jerry Cox",
   published: "2026-12-30",
   updated: "2026-12-30",
 };
