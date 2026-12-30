@@ -43,7 +43,7 @@ export default function PricingPage() {
                 quote is itemized and fixed before work starts.
               </p>
               <div className="md:col-span-4 md:col-start-9 md:justify-self-end" data-reveal>
-                <Link href="/#contact" className="btn btn-primary">
+                <Link href="/?intent=quote#contact" className="btn btn-primary">
                   Request a Quote
                   <Arrow />
                 </Link>
@@ -170,7 +170,7 @@ export default function PricingPage() {
                 <p className="text-fg-soft">
                   Not sure what you need yet? Start with a free {engagement.consultationMinutes}-minute consultation.
                 </p>
-                <Link href="/#contact" className="btn btn-primary mt-8">
+                <Link href="/?intent=quote#contact" className="btn btn-primary mt-8">
                   Request a Quote
                   <Arrow />
                 </Link>

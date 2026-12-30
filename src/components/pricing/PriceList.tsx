@@ -156,7 +156,7 @@ function MobilePrices() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-line py-5">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-line py-5 noscript:hidden">
         <div>
           <p className="label">How it&rsquo;s built</p>
           <p className="mt-2.5 text-[0.9375rem] text-fg-soft" aria-live="polite">
@@ -182,9 +182,10 @@ function MobilePrices() {
         </div>
       </div>
 
-      {/* Every build's table is in the HTML; the switch shows one. */}
+      {/* Every build's table is in the HTML. The switch shows one; without JavaScript, all of them show. */}
       {mobileBuilds.map((candidate) => (
-        <div key={candidate.id} hidden={candidate.id !== build.id}>
+        <div key={candidate.id} className={candidate.id === build.id ? undefined : "hidden noscript:block"}>
+          <p className="hidden pt-6 text-[0.9375rem] text-fg-soft noscript:block">{candidate.note}</p>
           <table className="w-full border-collapse text-left tabular-nums">
             <caption className="sr-only">Mobile app prices, {candidate.label}</caption>
             <thead>
