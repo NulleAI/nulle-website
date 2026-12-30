@@ -70,7 +70,10 @@ export function AnswerPage({ answer, lead, sections }: AnswerPageProps) {
   );
 }
 
-export function BulletList({ items }: { items: { lead?: string; text: string }[] }) {
+/** A point with a bold lead can hold links. One without a lead is plain text. */
+type Bullet = { lead: string; text: React.ReactNode } | { lead?: undefined; text: string };
+
+export function BulletList({ items }: { items: Bullet[] }) {
   return (
     <ul className="list-disc space-y-2.5 pl-5 marker:text-fg-mute">
       {items.map((item) => (
@@ -80,6 +83,55 @@ export function BulletList({ items }: { items: { lead?: string; text: string }[]
         </li>
       ))}
     </ul>
+  );
+}
+
+type AnswerTableProps = {
+  caption: string;
+  columns: [name: string, detail: string, value: string];
+  rows: { name: string; detail: string; value: string }[];
+  /** Set the last column as prices: right-aligned and heavier. */
+  prices?: boolean;
+};
+
+/** A three-column table. On phones the middle column moves under the name. */
+export function AnswerTable({ caption, columns: [name, detail, value], rows, prices = false }: AnswerTableProps) {
+  return (
+    <table className="w-full border-collapse text-left">
+      <caption className="sr-only">{caption}</caption>
+      <thead>
+        <tr className="border-b border-line-strong">
+          <th scope="col" className="label pb-4 pr-6 font-normal">
+            {name}
+          </th>
+          <th scope="col" className="label hidden pb-4 pr-6 font-normal sm:table-cell">
+            {detail}
+          </th>
+          <th scope="col" className={`label pb-4 font-normal ${prices ? "text-right" : ""}`}>
+            {value}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row.name} className="border-b border-line">
+            <th
+              scope="row"
+              className={`py-4 pr-6 align-baseline font-medium text-fg sm:w-[30%] ${prices ? "" : "w-1/2"}`}
+            >
+              {row.name}
+              <span className="mt-1 block text-[0.875rem] font-normal text-fg-soft sm:hidden">{row.detail}</span>
+            </th>
+            <td className="hidden py-4 pr-6 align-baseline text-[0.9375rem] sm:table-cell">{row.detail}</td>
+            <td
+              className={`py-4 align-baseline ${prices ? "text-right text-[1.0625rem] font-medium tabular-nums text-fg" : "text-[0.9375rem]"}`}
+            >
+              {row.value}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 

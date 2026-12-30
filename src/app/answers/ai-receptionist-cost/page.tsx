@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { AnswerPage, BulletList, SourceLink } from "@/components/site/AnswerPage";
+import { AnswerPage, AnswerTable, BulletList, SourceLink } from "@/components/site/AnswerPage";
 import { Arrow } from "@/components/ui/Arrow";
 import { receptionistCost } from "@/lib/answers";
 import { pageMetadata } from "@/lib/metadata";
@@ -13,18 +13,18 @@ export const metadata: Metadata = pageMetadata(receptionistCost);
 const options = [
   {
     name: "Ready-made AI service",
-    billing: "Monthly plan, with extra charges past a set number of minutes or calls",
-    fit: "Simple questions and standard bookings",
+    detail: "Monthly plan, with extra charges past a set number of minutes or calls",
+    value: "Simple questions and standard bookings",
   },
   {
     name: "AI receptionist built for you",
-    billing: "One setup price, then a monthly running cost",
-    fit: "Your own booking rules, several systems, or confidential calls",
+    detail: "One setup price, then a monthly running cost",
+    value: "Your own booking rules, several systems, or confidential calls",
   },
   {
     name: "Human answering service",
-    billing: "Monthly plan based on minutes or calls",
-    fit: "Calls that need a person every time",
+    detail: "Monthly plan based on minutes or calls",
+    value: "Calls that need a person every time",
   },
 ];
 
@@ -59,38 +59,11 @@ export default function ReceptionistCostPage() {
           heading: "Three ways to get your phone answered",
           body: (
             <>
-              <table className="w-full border-collapse text-left">
-                <caption className="sr-only">Three ways to get your phone answered, compared</caption>
-                <thead>
-                  <tr className="border-b border-line-strong">
-                    <th scope="col" className="label pb-4 pr-6 font-normal">
-                      Option
-                    </th>
-                    <th scope="col" className="label hidden pb-4 pr-6 font-normal sm:table-cell">
-                      How it&rsquo;s usually billed
-                    </th>
-                    <th scope="col" className="label pb-4 font-normal">
-                      Good fit
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {options.map((option) => (
-                    <tr key={option.name} className="border-b border-line">
-                      <th scope="row" className="w-1/2 py-4 pr-6 align-baseline font-medium text-fg sm:w-[30%]">
-                        {option.name}
-                        <span className="mt-1 block text-[0.875rem] font-normal text-fg-soft sm:hidden">
-                          {option.billing}
-                        </span>
-                      </th>
-                      <td className="hidden py-4 pr-6 align-baseline text-[0.9375rem] sm:table-cell">
-                        {option.billing}
-                      </td>
-                      <td className="py-4 align-baseline text-[0.9375rem]">{option.fit}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <AnswerTable
+                caption="Three ways to get your phone answered, compared"
+                columns={["Option", "How it’s usually billed", "Good fit"]}
+                rows={options}
+              />
               <p>
                 A human service costs more per minute. Ruby, for example, lists plans from $255 a month for 50 minutes
                 to $1,770 a month for 500 minutes. That&rsquo;s about $3.50 to $5 a minute.

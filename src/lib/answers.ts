@@ -28,4 +28,15 @@ export const receptionistCost: Answer = {
   updated: "2026-12-30",
 };
 
-export const answers: Answer[] = [receptionistCost];
+export const mobileAppCost: Answer = {
+  path: "/answers/mobile-app-cost",
+  question: "How much does it cost to build a mobile app?",
+  title: "How much does it cost to build a mobile app?",
+  description:
+    "What a small business mobile app costs, what changes the price, what you pay after launch, and when a website is enough.",
+  author: "Jerry Cox",
+  published: "2026-12-30",
+  updated: "2026-12-30",
+};
+
+export const answers: Answer[] = [receptionistCost, mobileAppCost];

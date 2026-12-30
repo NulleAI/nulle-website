@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { Arrow } from "@/components/ui/Arrow";
-import { receptionistCost } from "@/lib/answers";
+import { mobileAppCost, receptionistCost } from "@/lib/answers";
 import {
   aiAssessment,
   aiReceptionist,
@@ -213,6 +213,11 @@ function MobilePrices() {
 
       <p className="mt-5 max-w-[80ch] text-[0.9375rem] text-fg-mute">
         Thin clients and hybrids also need the Backend core ({usd(backendCore.price)}). {mobileIncludes}
+      </p>
+      <p className="mt-4 text-[1rem]">
+        <Link href={mobileAppCost.path} className="quiet-link">
+          What a mobile app costs, with examples
+        </Link>
       </p>
     </div>
   );

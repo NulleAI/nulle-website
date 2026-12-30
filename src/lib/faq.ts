@@ -1,4 +1,4 @@
-import { receptionistCost } from "@/lib/answers";
+import { mobileAppCost, receptionistCost } from "@/lib/answers";
 import { aiPriceSummary, aiReceptionistPrice, categories, entryCarePlan, usd } from "@/lib/pricing";
 import { apps, company, engagement, site } from "@/lib/site";
 
@@ -54,5 +54,6 @@ export const faq = [
   {
     question: "Do you build iOS and Android apps?",
     answer: `Yes. We build native iOS and Android apps, custom business apps, consumer digital products, AI integrations, and internal platforms. Our own apps on the App Store include ${appNames}.`,
+    link: { label: "What a mobile app costs, with examples", href: mobileAppCost.path },
   },
 ] as const;
