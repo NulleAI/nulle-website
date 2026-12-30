@@ -282,9 +282,16 @@ const receptionistOffers = [
   }),
 ];
 
+const assessmentOffer = startingOffer({
+  name: aiAssessment.name,
+  detail: `${aiAssessment.points.join(". ")}.`,
+  from: aiAssessment.price,
+});
+
 /** The starting prices each service page shows. */
 const serviceOffers: Record<ServiceWithPage["id"], object[]> = {
   agents: receptionistOffers,
+  strategy: [assessmentOffer],
   software: softwareStartingPrices.map((category) =>
     startingOffer({ name: category.title, detail: category.summary, from: category.from }),
   ),
@@ -323,11 +330,7 @@ export function pricingStructuredData() {
         offer(yearlyCarePlan),
         ...careExtras.map(offer),
         ...receptionistOffers,
-        startingOffer({
-          name: aiAssessment.name,
-          detail: `${aiAssessment.points.join(". ")}.`,
-          from: aiAssessment.price,
-        }),
+        assessmentOffer,
       ],
     },
     organization({ withServices: false }),
