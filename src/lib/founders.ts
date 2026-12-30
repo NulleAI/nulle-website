@@ -52,6 +52,13 @@ export const founders: readonly Founder[] = [
   },
 ];
 
+/** The founder with this name. Throws on a name that isn't listed, so a typo fails the build. */
+export function founderNamed(name: string): Founder {
+  const founder = founders.find((candidate) => candidate.name === name);
+  if (!founder) throw new Error(`No founder named "${name}"`);
+  return founder;
+}
+
 export const facts = [
   { value: "2011", label: "Shipping enterprise software since" },
   { value: "30 yrs", label: "Combined engineering experience" },
