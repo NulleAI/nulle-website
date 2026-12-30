@@ -1,4 +1,4 @@
-import { aiReceptionist, usd } from "./pricing";
+import { aiAssessment, aiReceptionist, usd } from "./pricing";
 
 /**
  * What Nulle offers. The Expertise section shows these; the structured
@@ -49,6 +49,15 @@ export const services = [
       "Workflow improvement",
       "Implementation planning",
     ],
+    page: {
+      path: "/services/ai-strategy",
+      heading: "AI strategy and consulting in Atlanta",
+      title: "AI strategy consultants in Atlanta",
+      description: `We find where AI would help your business and give you a practical plan to get there. Based in Atlanta. AI readiness assessments start at ${usd(aiAssessment.price)}.`,
+      label: "AI strategy",
+      more: "How we help you plan for AI",
+      updated: "2026-12-30",
+    },
   },
   {
     id: "private-ai",
@@ -102,4 +111,5 @@ function servicePage<Id extends ServiceWithPage["id"]>(id: Id) {
 }
 
 export const agentsService = servicePage("agents");
+export const strategyService = servicePage("strategy");
 export const softwareService = servicePage("software");
