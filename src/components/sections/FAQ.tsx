@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { Lines } from "@/components/ui/Lines";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { faq } from "@/lib/faq";
@@ -44,7 +46,16 @@ export function FAQ() {
               <h3 className="text-[1.375rem] font-medium leading-tight tracking-[-0.025em] md:col-span-5 lg:col-span-4">
                 {item.question}
               </h3>
-              <p className="max-w-[62ch] text-fg-soft md:col-span-7 lg:col-span-7 lg:col-start-6">{item.answer}</p>
+              <div className="max-w-[62ch] text-fg-soft md:col-span-7 lg:col-span-7 lg:col-start-6">
+                <p>{item.answer}</p>
+                {"link" in item && (
+                  <p className="mt-4">
+                    <Link href={item.link.href} className="quiet-link">
+                      {item.link.label}
+                    </Link>
+                  </p>
+                )}
+              </div>
             </div>
           ))}
         </div>

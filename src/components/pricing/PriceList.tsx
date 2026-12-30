@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { Arrow } from "@/components/ui/Arrow";
+import { mobileAppCost, receptionistCost } from "@/lib/answers";
 import {
   aiAssessment,
   aiReceptionist,
@@ -213,6 +214,11 @@ function MobilePrices() {
       <p className="mt-5 max-w-[80ch] text-[0.9375rem] text-fg-mute">
         Thin clients and hybrids also need the Backend core ({usd(backendCore.price)}). {mobileIncludes}
       </p>
+      <p className="mt-4 text-[1rem]">
+        <Link href={mobileAppCost.path} className="quiet-link">
+          What a mobile app costs, with examples
+        </Link>
+      </p>
     </div>
   );
 }
@@ -263,6 +269,11 @@ function AiServices({ consultationMinutes }: { consultationMinutes: number }) {
             <span className="text-[1rem] font-normal tracking-normal text-fg-mute"> a month</span>
           </p>
           <p className="mt-2 max-w-[48ch] text-[1rem] text-fg-soft">{aiReceptionist.monthlyDetail}</p>
+          <p className="mt-4 text-[1rem]">
+            <Link href={receptionistCost.path} className="quiet-link">
+              What an AI receptionist costs, compared
+            </Link>
+          </p>
         </li>
         <li className="border-t border-line-strong pb-8 pr-6 pt-7">
           <StartingPrice name={aiAssessment.name} price={aiAssessment.price} note="paid once" />
