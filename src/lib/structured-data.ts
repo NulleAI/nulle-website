@@ -11,11 +11,12 @@ import {
   desktop,
   mobileBuilds,
   mobileKinds,
+  softwareStartingPrices,
   websites,
   yearlyCarePlan,
   type PriceItem,
 } from "@/lib/pricing";
-import { services } from "@/lib/services";
+import { services, type Service, type ServiceWithPage } from "@/lib/services";
 import { address, apps, company, site } from "@/lib/site";
 
 /**
@@ -54,7 +55,7 @@ const areaServed = [
   { "@type": "Place", name: "Southeastern United States" },
 ];
 
-/** The company. `withServices` adds the catalog, whose Service nodes appear only in the homepage graph. */
+/** The company. `withServices` adds the catalog, whose Service nodes all appear only in the homepage graph. */
 function organization({ withServices = true } = {}) {
   return {
     "@type": "Organization",
@@ -124,14 +125,15 @@ function website() {
   };
 }
 
-function serviceNodes() {
-  return services.map((service) => ({
+/** One service. It keeps the same `@id` on the homepage and on its own page. */
+function serviceNode(service: Service) {
+  return {
     "@type": "Service",
     "@id": id.service(service.id),
     name: service.title,
     serviceType: service.title,
     description: service.summary,
-    url: `${site.url}/#expertise`,
+    url: `${site.url}${"page" in service ? service.page.path : "/#expertise"}`,
     provider: { "@id": id.organization },
     areaServed,
     hasOfferCatalog: {
@@ -142,7 +144,7 @@ function serviceNodes() {
         itemOffered: { "@type": "Service", name },
       })),
     },
-  }));
+  };
 }
 
 function appNodes() {
@@ -193,7 +195,7 @@ export function homeStructuredData() {
       about: { "@id": id.organization },
       inLanguage: "en-US",
     },
-    ...serviceNodes(),
+    ...services.map(serviceNode),
     ...appNodes(),
     ...founders.map(person),
     {
@@ -265,6 +267,11 @@ function startingOffer(item: { name: string; detail: string; from: number; month
   };
 }
 
+/** The starting prices each service page shows. */
+const servicePrices = {
+  software: softwareStartingPrices,
+} satisfies Record<ServiceWithPage["id"], object>;
+
 /** The pricing page: every published price, as one offer catalog. */
 export function pricingStructuredData() {
   const mobileOffers = mobileBuilds.flatMap((build) =>
@@ -315,6 +322,33 @@ export function pricingStructuredData() {
         }),
       ],
     },
+    organization({ withServices: false }),
+    website(),
+  ]);
+}
+
+/** A service page: the service, its starting prices, and the company behind it. */
+export function serviceStructuredData(service: ServiceWithPage) {
+  const url = `${site.url}${service.page.path}`;
+  return graph([
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: `${service.page.title} — ${site.name}`,
+      description: service.page.description,
+      isPartOf: { "@id": id.website },
+      about: { "@id": id.organization },
+      mainEntity: { "@id": id.service(service.id) },
+      inLanguage: "en-US",
+    },
+    {
+      ...serviceNode(service),
+      offers: servicePrices[service.id].map((category) =>
+        startingOffer({ name: category.title, detail: category.summary, from: category.from }),
+      ),
+    },
+    ...(service.id === "software" ? appNodes() : []),
     organization({ withServices: false }),
     website(),
   ]);

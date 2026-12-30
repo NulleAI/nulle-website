@@ -10,11 +10,13 @@ import { Logo } from "./Logo";
 
 const longDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
 
+export type Section = { heading: string; body: React.ReactNode };
+
 type AnswerPageProps = {
   answer: Answer;
   /** The whole answer in a few sentences, for readers and assistants that stop here. */
   lead: string;
-  sections: { heading: string; body: React.ReactNode }[];
+  sections: Section[];
 };
 
 /** Shared layout for answer pages: the question, the short answer, then the detail. */
@@ -48,24 +50,33 @@ export function AnswerPage({ answer, lead, sections }: AnswerPageProps) {
           </div>
 
           <div className="mt-16 md:mt-24">
-            {sections.map((section) => (
-              <section
-                key={section.heading}
-                className="grid gap-x-6 gap-y-5 border-t border-line py-9 md:grid-cols-12 md:py-12"
-              >
-                <h2 className="text-[1.375rem] font-medium leading-tight tracking-[-0.025em] md:col-span-4">
-                  {section.heading}
-                </h2>
-                <div className="space-y-4 text-fg-soft md:col-span-8 lg:col-span-7 lg:col-start-6 [&>p]:max-w-[62ch] [&>ul]:max-w-[62ch]">
-                  {section.body}
-                </div>
-              </section>
-            ))}
+            <SectionRows sections={sections} />
           </div>
         </article>
       </main>
       <Footer />
       <JsonLd data={answerStructuredData(answer)} />
+    </>
+  );
+}
+
+/** Sections in rows, with the heading on the left and the text on the right. */
+export function SectionRows({ sections }: { sections: Section[] }) {
+  return (
+    <>
+      {sections.map((section) => (
+        <section
+          key={section.heading}
+          className="grid gap-x-6 gap-y-5 border-t border-line py-9 md:grid-cols-12 md:py-12"
+        >
+          <h2 className="text-[1.375rem] font-medium leading-tight tracking-[-0.025em] md:col-span-4">
+            {section.heading}
+          </h2>
+          <div className="space-y-4 text-fg-soft md:col-span-8 lg:col-span-7 lg:col-start-6 [&>p]:max-w-[62ch] [&>ul]:max-w-[62ch]">
+            {section.body}
+          </div>
+        </section>
+      ))}
     </>
   );
 }
@@ -107,7 +118,7 @@ export function AnswerTable({ caption, columns: [name, detail, value], rows, pri
           <th scope="col" className="label hidden pb-4 pr-6 font-normal sm:table-cell">
             {detail}
           </th>
-          <th scope="col" className={`label pb-4 font-normal ${prices ? "text-right" : ""}`}>
+          <th scope="col" className={`label pb-4 font-normal ${prices ? "whitespace-nowrap text-right" : ""}`}>
             {value}
           </th>
         </tr>
