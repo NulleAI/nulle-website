@@ -70,6 +70,16 @@ export const services = [
       "Internal knowledge systems",
       "Controlled AI deployments",
     ],
+    page: {
+      path: "/services/private-ai",
+      heading: "Private AI for law firms and healthcare practices in Atlanta",
+      title: "Private AI for Atlanta law firms and healthcare",
+      description:
+        "AI assistants that answer from your own documents, in an environment you control. Built in Atlanta for teams that handle confidential information.",
+      label: "Private AI",
+      more: "How our private AI works",
+      updated: "2026-12-30",
+    },
   },
   {
     id: "software",
@@ -112,4 +122,5 @@ function servicePage<Id extends ServiceWithPage["id"]>(id: Id) {
 
 export const agentsService = servicePage("agents");
 export const strategyService = servicePage("strategy");
+export const privateAiService = servicePage("private-ai");
 export const softwareService = servicePage("software");
