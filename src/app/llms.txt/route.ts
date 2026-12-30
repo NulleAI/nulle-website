@@ -1,3 +1,4 @@
+import { answers } from "@/lib/answers";
 import { faq } from "@/lib/faq";
 import { aiPriceSummary, categories, usd } from "@/lib/pricing";
 import { founders } from "@/lib/founders";
@@ -58,6 +59,10 @@ function body(): string {
     "## Questions",
     "",
     ...faq.flatMap((item) => [`### ${item.question}`, "", item.answer, ""]),
+    "## Answers",
+    "",
+    ...answers.map((answer) => `- [${answer.question}](${site.url}${answer.path}): ${answer.description}`),
+    "",
     "## Pages",
     "",
     `- [Home](${site.url}/): services, examples, approach, founders, FAQ, and contact`,
