@@ -93,6 +93,9 @@ export const apps = [
   },
 ] as const;
 
+/** DREA, our private AI app for the Mac. It isn't on the App Store, so it isn't in `apps`. */
+export const dreaUrl = "https://discoverdrea.ai/";
+
 export const navigation = [
   { label: "Expertise", href: "/#expertise" },
   { label: "Approach", href: "/#approach" },

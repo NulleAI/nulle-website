@@ -288,10 +288,11 @@ const assessmentOffer = startingOffer({
   from: aiAssessment.price,
 });
 
-/** The starting prices each service page shows. */
+/** The starting prices each service page shows. Private AI is quoted per project, so it has none. */
 const serviceOffers: Record<ServiceWithPage["id"], object[]> = {
   agents: receptionistOffers,
   strategy: [assessmentOffer],
+  "private-ai": [],
   software: softwareStartingPrices.map((category) =>
     startingOffer({ name: category.title, detail: category.summary, from: category.from }),
   ),
@@ -340,6 +341,7 @@ export function pricingStructuredData() {
 
 /** A service page: the service, its starting prices, and the company behind it. */
 export function serviceStructuredData(service: ServiceWithPage) {
+  const offers = serviceOffers[service.id];
   const url = `${site.url}${service.page.path}`;
   return graph([
     {
@@ -355,7 +357,7 @@ export function serviceStructuredData(service: ServiceWithPage) {
     },
     {
       ...serviceNode(service),
-      offers: serviceOffers[service.id],
+      ...(offers.length > 0 ? { offers } : {}),
     },
     ...(service.id === "software" ? appNodes() : []),
     organization({ withServices: false }),

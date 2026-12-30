@@ -16,6 +16,8 @@ type ServicePageProps = {
   /** What we do, where, and what it costs, in a few sentences. */
   lead: string;
   sections: Section[];
+  /** Turn off for a service with no published prices. */
+  pricesLink?: boolean;
   /** The closing band: a short question, and what the consultation is for. */
   closing: { title: string; body: string };
 };
@@ -35,7 +37,7 @@ export function StepList({ steps }: { steps: { title: string; detail: string }[]
 }
 
 /** Shared layout for service pages: what the service is, the detail, then how to start. */
-export function ServicePage({ service, lead, sections, closing }: ServicePageProps) {
+export function ServicePage({ service, lead, sections, pricesLink = true, closing }: ServicePageProps) {
   return (
     <>
       <a href="#main" className="btn btn-primary btn-sm skip-link">
@@ -58,9 +60,11 @@ export function ServicePage({ service, lead, sections, closing }: ServicePagePro
                 Book a free consultation
                 <Arrow />
               </Link>
-              <Link href="/pricing" className="quiet-link">
-                See our prices
-              </Link>
+              {pricesLink && (
+                <Link href="/pricing" className="quiet-link">
+                  See our prices
+                </Link>
+              )}
             </div>
 
             <div className="mt-16 md:mt-24">

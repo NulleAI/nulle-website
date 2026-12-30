@@ -103,10 +103,18 @@ type AnswerTableProps = {
   rows: { name: string; detail: string; value: string }[];
   /** Set the last column as prices: right-aligned and heavier. */
   prices?: boolean;
+  /** On phones, name the middle column in each row. For tables that compare two things. */
+  labelDetail?: boolean;
 };
 
 /** A three-column table. On phones the middle column moves under the name. */
-export function AnswerTable({ caption, columns: [name, detail, value], rows, prices = false }: AnswerTableProps) {
+export function AnswerTable({
+  caption,
+  columns: [name, detail, value],
+  rows,
+  prices = false,
+  labelDetail = false,
+}: AnswerTableProps) {
   return (
     <table className="w-full border-collapse text-left">
       <caption className="sr-only">{caption}</caption>
@@ -131,7 +139,10 @@ export function AnswerTable({ caption, columns: [name, detail, value], rows, pri
               className={`py-4 pr-6 align-baseline font-medium text-fg sm:w-[30%] ${prices ? "" : "w-1/2"}`}
             >
               {row.name}
-              <span className="mt-1 block text-[0.875rem] font-normal text-fg-soft sm:hidden">{row.detail}</span>
+              <span className="mt-1 block text-[0.875rem] font-normal text-fg-soft sm:hidden">
+                {labelDetail && `${detail}: `}
+                {row.detail}
+              </span>
             </th>
             <td className="hidden py-4 pr-6 align-baseline text-[0.9375rem] sm:table-cell">{row.detail}</td>
             <td
