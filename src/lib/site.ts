@@ -1,4 +1,5 @@
 import creatorCamIcon from "@/assets/apps/creatorcam.jpg";
+import dreaIcon from "@/assets/apps/drea.png";
 import spotbakkIcon from "@/assets/apps/spotbakk.jpg";
 import wavelogsIcon from "@/assets/apps/wavelogs.jpg";
 
@@ -69,32 +70,40 @@ export const address = {
 } as const;
 
 /**
- * Nulle's own apps on the App Store (seller: Nulle, LLC). Icons are local
- * copies of the App Store artwork, so next/image optimizes them at build.
+ * Nulle's own apps. The iOS apps are on the App Store (seller: Nulle, LLC);
+ * DREA is a Mac app with its own site. Icons are local copies of each app's
+ * artwork, so next/image optimizes them at build.
  */
 export const apps = [
   {
     name: "CreatorCam",
     summary: "Records portrait and landscape video at the same time, in one tap.",
+    platform: "iOS",
     url: "https://apps.apple.com/us/app/creatorcam-dual-video-record/id6761403032",
     icon: creatorCamIcon,
   },
   {
     name: "Wavelogs",
     summary: "Private voice notes, transcribed on device, with AI summaries and chat.",
+    platform: "iOS",
     url: "https://apps.apple.com/us/app/wavelogs-ai-voice-notes/id6759880222",
     icon: wavelogsIcon,
   },
   {
     name: "Spotbakk",
     summary: "Turns a loan between friends into a repayment plan you both agree on.",
+    platform: "iOS",
     url: "https://apps.apple.com/us/app/spotbakk-by-nulle/id6841777892",
     icon: spotbakkIcon,
   },
+  {
+    name: "DREA",
+    summary: "Private AI for the Mac. Answers from your own documents, with sources.",
+    platform: "macOS",
+    url: "https://discoverdrea.ai/",
+    icon: dreaIcon,
+  },
 ] as const;
-
-/** DREA, our private AI app for the Mac. It isn't on the App Store, so it isn't in `apps`. */
-export const dreaUrl = "https://discoverdrea.ai/";
 
 export const navigation = [
   { label: "Expertise", href: "/#expertise" },

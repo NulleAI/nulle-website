@@ -103,7 +103,7 @@ export const services = [
         "iPhone and Android apps, websites, desktop apps and the systems behind them, built in Atlanta with AI where it helps. Published prices, fixed quotes.",
       label: "Custom software",
       more: "How we build software and apps",
-      updated: "2026-12-30",
+      updated: "2027-01-01",
     },
   },
 ] as const;

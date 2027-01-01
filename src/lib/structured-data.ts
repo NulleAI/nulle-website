@@ -149,13 +149,13 @@ function serviceNode(service: Service) {
 
 function appNodes() {
   return apps.map((app) => ({
-    "@type": "MobileApplication",
+    "@type": app.platform === "iOS" ? "MobileApplication" : "SoftwareApplication",
     "@id": id.app(app.name),
     name: app.name,
     description: app.summary,
-    operatingSystem: "iOS",
+    operatingSystem: app.platform,
     url: app.url,
-    installUrl: app.url,
+    ...(app.platform === "iOS" && { installUrl: app.url }),
     publisher: { "@id": id.organization },
     author: { "@id": id.organization },
   }));

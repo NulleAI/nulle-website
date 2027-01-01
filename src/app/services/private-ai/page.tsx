@@ -4,7 +4,7 @@ import { AnswerTable, BulletList, SourceLink } from "@/components/site/AnswerPag
 import { ServicePage, StepList } from "@/components/site/ServicePage";
 import { pageMetadata } from "@/lib/metadata";
 import { privateAiService } from "@/lib/services";
-import { apps, dreaUrl, engagement } from "@/lib/site";
+import { apps, engagement } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata(privateAiService.page);
 
@@ -19,6 +19,7 @@ const comparison = [
   { name: "Checking an answer", detail: "It may not show a source", value: "The answer links to its source" },
 ];
 
+const drea = apps.find((app) => app.name === "DREA")!;
 const wavelogs = apps.find((app) => app.name === "Wavelogs")!;
 
 /** The private AI service. Quoted per project, so it lists no prices. */
@@ -186,7 +187,7 @@ export default function PrivateAiPage() {
                     lead: "For documents.",
                     text: (
                       <>
-                        <SourceLink href={dreaUrl}>DREA</SourceLink> is a Mac app that answers questions from your
+                        <SourceLink href={drea.url}>DREA</SourceLink> is a Mac app that answers questions from your
                         documents on the computer itself, with links back to the source. If you choose to use an outside
                         AI such as Claude or ChatGPT, it&rsquo;s designed to take out personal and confidential details
                         first.

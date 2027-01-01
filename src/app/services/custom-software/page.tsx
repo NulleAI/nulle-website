@@ -89,7 +89,7 @@ export default function CustomSoftwarePage() {
           heading: "Apps we’ve built",
           body: (
             <>
-              <p>These are our own apps on the App Store.</p>
+              <p>These are our own apps. DREA is for the Mac, and the others are on the App Store.</p>
               <AppTiles className="grid grid-cols-1 gap-3 xl:grid-cols-2" />
             </>
           ),

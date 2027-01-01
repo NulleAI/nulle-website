@@ -55,7 +55,7 @@ export function Expertise() {
                 )}
                 {"platforms" in capability && (
                   <div className="mt-10">
-                    <p className="label">Our apps on the App Store</p>
+                    <p className="label">Our own apps</p>
                     <AppTiles className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2" />
                   </div>
                 )}

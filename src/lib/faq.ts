@@ -13,7 +13,9 @@ import { apps, company, engagement, site } from "@/lib/site";
  */
 
 const writeToUs = site.contactEmail ? `, or email ${site.contactEmail}` : "";
-const appNames = new Intl.ListFormat("en-US").format(apps.map((app) => app.name));
+const appStoreNames = new Intl.ListFormat("en-US").format(
+  apps.filter((app) => app.platform === "iOS").map((app) => app.name),
+);
 const fromPrice = (id: (typeof categories)[number]["id"]) => usd(categories.find((category) => category.id === id)!.from);
 
 export const faq = [
@@ -53,7 +55,7 @@ export const faq = [
   },
   {
     question: "Do you build iOS and Android apps?",
-    answer: `Yes. We build native iOS and Android apps, custom business apps, consumer digital products, AI integrations, and internal platforms. Our own apps on the App Store include ${appNames}.`,
+    answer: `Yes. We build native iOS and Android apps, custom business apps, consumer digital products, AI integrations, and internal platforms. Our own apps on the App Store include ${appStoreNames}.`,
     link: { label: "What a mobile app costs, with examples", href: mobileAppCost.path },
   },
 ] as const;
